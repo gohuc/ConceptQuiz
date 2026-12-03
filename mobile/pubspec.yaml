@@ -1,0 +1,25 @@
+﻿name: concept_quiz
+description: Мобильный клиент обучающей игры Concept Quiz.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+# Зависимости добавляются при реализации:
+# dio, flutter_riverpod, go_router, shared_preferences,
+# flutter_secure_storage, intl, google_fonts
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/fonts/
