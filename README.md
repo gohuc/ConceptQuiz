@@ -7,21 +7,45 @@
 | Часть | Технология | Папка |
 |---|---|---|
 | Мобильный клиент | Flutter (Android + iOS) | mobile/ |
-| Сервер | Python + FastAPI | ackend/ |
-| Админ-панель | React + TypeScript (Vite) | dmin/ |
+| Сервер | Python + FastAPI | backend/ |
+| Админ-панель | React + TypeScript (Vite) | admin/ |
 | База данных | PostgreSQL | docker-compose.yml |
 
 ## Структура
 
     concept-quiz-platform/
-    ├── mobile/            # Flutter-приложение
-    ├── backend/           # FastAPI + SQLAlchemy + Alembic
-    ├── admin/             # React-админка контента и соревнований
-    ├── shared/            # контракты API и схемы контента (документация)
-    ├── docs/              # архитектура, API, правила XP и повторений
-    ├── .github/workflows/ # CI для mobile / backend / admin
-    ├── docker-compose.yml # подъём backend + postgres для разработки
-    └── README.md
+├── mobile/                  # Flutter-клиент (Android + iOS)
+│   ├── lib/
+│   │   ├── app/             # main, router
+│   │   ├── core/            # api, theme, storage, виджеты
+│   │   ├── models/          # user, lesson, card, exercise…
+│   │   └── features/        # auth, onboarding, map, task, review…
+│   ├── assets/              # images/, fonts/ (.gitkeep)
+│   ├── test/                # unit/, widget/
+│   ├── android/ ios/        # (пусто, .gitkeep)
+│   └── pubspec.yaml
+├── backend/                 # Python + FastAPI
+│   ├── app/
+│   │   ├── api/v1/          # auth, catalog, lessons, attempts, progress, review, competitions, sync, admin
+│   │   ├── core/            # config, security, database
+│   │   ├── models/          # SQLAlchemy: user, card, lesson, competition…
+│   │   ├── schemas/         # Pydantic
+│   │   ├── services/        # xp, review, competition, sync
+│   │   └── repositories/
+│   ├── alembic/             # миграции + versions/
+│   ├── tests/               # unit/, integration/
+│   └── requirements.txt, pyproject.toml
+├── admin/                   # React + TS (Vite)
+│   └── src/
+│       ├── components/      # ui/, layout/
+│       ├── pages/           # dashboard, catalog, cards, lessons, competitions, users, settings
+│       ├── store/ hooks/ utils/
+│       └── main.tsx, App.tsx
+├── shared/                  # api/contracts, content/schema
+├── docs/                    # architecture, api, xp-rules, review-algorithm, sync, competitions
+├── .github/workflows/       # CI: mobile, backend, admin
+├── docker-compose.yml       # postgres + backend + admin
+└── README.md, .gitignore, .env.example
 
 ## Быстрый старт (заготовка)
 
