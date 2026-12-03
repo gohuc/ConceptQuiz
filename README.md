@@ -11,7 +11,7 @@
 | Админ-панель | React + TypeScript (Vite) | admin/ |
 | База данных | PostgreSQL | docker-compose.yml |
 
-## Структура
+## Примерная структура(2 уровная) приложения (будет дорабатываться до 3-4 уровня)
 
     concept-quiz-platform/
     ├── mobile/                  # Flutter-клиент (Android + iOS)
